@@ -1,0 +1,21 @@
+use Profiles;
+
+db.createCollection("Accounts");
+db.Accounts.createIndex({"account8ID":1}, {"v":2,"key":{"account8ID":1},"name":"account8ID_1","background":true});
+db.Accounts.createIndex({"accountNumber":1}, {"v":2,"key":{"accountNumber":1},"name":"accountNumber_1","background":true});
+db.Accounts.createIndex({"billToAccount8ID":1}, {"v":2,"key":{"billToAccount8ID":1},"name":"billToAccount8ID_1","background":true});
+db.createCollection("SystemSettings");
+db.createCollection("AccountLoadRevisions");
+db.AccountLoadRevisions.createIndex({"footprintInformation.createdDate":1}, {"v":2,"key":{"footprintInformation.createdDate":1},"name":"footprintInformation.createdDate_1","background":true});
+db.AccountLoadRevisions.createIndex({"loadStatus":1}, {"v":2,"key":{"loadStatus":1},"name":"loadStatus_1","background":true});
+db.createCollection("SOPCountryCodes");
+db.SOPCountryCodes.createIndex({"sopCountryCode":1}, {"v":2,"key":{"sopCountryCode":1},"name":"sopCountryCode_1","background":true});
+db.createCollection("SalesProfiles");
+db.createCollection("AccountLookupRevisions");
+db.AccountLookupRevisions.createIndex({"loadStatus":1}, {"v":2,"key":{"loadStatus":1},"name":"loadStatus_1","background":true});
+db.AccountLookupRevisions.createIndex({"footprintInformation.createdDate":1}, {"v":2,"key":{"footprintInformation.createdDate":1},"name":"footprintInformation.createdDate_1","background":true});
+db.AccountLookupRevisions.createIndex({"configurationType":1}, {"v":2,"key":{"configurationType":1},"name":"configurationType_1"});
+db.createCollection("SalesProfileRevisions");
+db.createCollection("VendorProfiles");
+db.createCollection("AccountLookup");
+db.AccountLookup.createIndex({"configurationKey":1}, {"v":2,"key":{"configurationKey":1},"name":"configurationKey_1","background":true});

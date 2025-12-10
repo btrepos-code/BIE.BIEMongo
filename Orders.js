@@ -1,0 +1,28 @@
+use Orders;
+
+db.createCollection("OrderRevisions");
+db.OrderRevisions.createIndex({"footprintInformation.updatedDate":1}, {"v":2,"key":{"footprintInformation.updatedDate":1},"name":"footprintInformation.updatedDate_1","background":true});
+db.OrderRevisions.createIndex({"revisionType":1}, {"v":2,"key":{"revisionType":1},"name":"revisionType_1","background":true});
+db.createCollection("ShipmentTrackingCarrierCodes");
+db.createCollection("ShipmentTrackingRevisions");
+db.ShipmentTrackingRevisions.createIndex({"importFilename":1}, {"v":2,"key":{"importFilename":1},"name":"importFilename_1","background":true});
+db.ShipmentTrackingRevisions.createIndex({"footprintInformation.updatedDate":1}, {"v":2,"key":{"footprintInformation.updatedDate":1},"name":"footprintInformation.updatedDate_1","background":true});
+db.ShipmentTrackingRevisions.createIndex({"sourceSystem":1}, {"v":2,"key":{"sourceSystem":1},"name":"sourceSystem_1","background":true});
+db.ShipmentTrackingRevisions.createIndex({"orderPackageHeader.atsNumber":1}, {"v":2,"key":{"orderPackageHeader.atsNumber":1},"name":"orderPackageHeader.atsNumber_1","background":true,"sparse":true});
+db.ShipmentTrackingRevisions.createIndex({"trackingNumber":1}, {"v":2,"key":{"trackingNumber":1},"name":"trackingNumber_1","background":true});
+db.ShipmentTrackingRevisions.createIndex({"orderPackageHeader.erpOrderNumber":1}, {"v":2,"key":{"orderPackageHeader.erpOrderNumber":1},"name":"orderPackageHeader.erpOrderNumber_1","background":true,"sparse":true});
+db.createCollection("Orders");
+db.Orders.createIndex({"attributes.orderSummary.orderLines.isbn":1}, {"v":2,"key":{"attributes.orderSummary.orderLines.isbn":1},"name":"attributes.orderSummary.orderLines.isbn_1","background":true});
+db.Orders.createIndex({"ts360CorrelationId":1}, {"v":2,"key":{"ts360CorrelationId":1},"name":"ts360CorrelationId_1","background":true});
+db.Orders.createIndex({"attributes.orderSummary.basketOrderFormId":1}, {"v":2,"key":{"attributes.orderSummary.basketOrderFormId":1},"name":"attributes.orderSummary.basketOrderFormId_1","background":true});
+db.Orders.createIndex({"attributes.orderSummary.bieOrderNumber":1}, {"v":2,"key":{"attributes.orderSummary.bieOrderNumber":1},"name":"attributes.orderSummary.bieOrderNumber_1","background":true});
+db.createCollection("OrderStatus");
+db.createCollection("OrderStatusSourceEDI");
+db.OrderStatusSourceEDI.createIndex({"purchaseOrderLineNumber":1,"purchaseOrderNumber":1}, {"v":2,"key":{"purchaseOrderLineNumber":1,"purchaseOrderNumber":1},"name":"purchaseOrderLineNumber_1_purchaseOrderNumber_1"});
+db.createCollection("ShipmentTracking");
+db.ShipmentTracking.createIndex({"footprintInformation.updatedDate":1}, {"v":2,"key":{"footprintInformation.updatedDate":1},"name":"footprintInformation.updatedDate_1","background":true});
+db.ShipmentTracking.createIndex({"lastActivityStatus.code":1}, {"v":2,"key":{"lastActivityStatus.code":1},"name":"lastActivityStatus.code_1","background":true});
+db.ShipmentTracking.createIndex({"orderPackageHeader.atsNumber":1}, {"v":2,"key":{"orderPackageHeader.atsNumber":1},"name":"orderPackageHeader.atsNumber_1","background":true,"sparse":true});
+db.ShipmentTracking.createIndex({"trackingNumber":1,"sourceSystem":1,"shippingCarrier":1}, {"v":2,"key":{"trackingNumber":1,"sourceSystem":1,"shippingCarrier":1},"name":"trackingNumber_1_source_1_carrier_1","background":true});
+db.ShipmentTracking.createIndex({"orderPackageHeader.erpOrderNumber":1}, {"v":2,"key":{"orderPackageHeader.erpOrderNumber":1},"name":"orderPackageHeader.erpOrderNumber_1","background":true});
+db.createCollection("OrdersReporting");
